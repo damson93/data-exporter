@@ -1,0 +1,13 @@
+logging:
+  config: classpath:logback-local.xml
+
+spring:
+  zipkin:
+    enabled: false
+  cloud:
+    kubernetes:
+      enabled: false
+      ribbon:
+        enabled: false
+  liquibase:
+    enabled: true

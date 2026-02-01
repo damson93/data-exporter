@@ -1,0 +1,116 @@
+internal:
+  db-schema: data_exporter
+
+authentication:
+  default-principal: System
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/local?currentSchema=${internal.db-schema}&stringtype=UNSPECIFIED
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        temp:
+          use_jdbc_metadata_defaults: false
+        default_schema: ${internal.db-schema}
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: false
+    drop-first: false
+    default-schema: ${internal.db-schema}
+    liquibase-schema: ${internal.db-schema}
+  application:
+    name: data-exporter
+  main:
+    banner-mode: log
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  profiles:
+    active: local
+
+server:
+  port: ${port:8089}
+  servlet:
+    context-path: /
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    health:
+      show-details: always
+    refresh:
+      enabled: true
+    restart:
+      enabled: true
+  server:
+    port: 8081
+
+logging:
+  config: classpath:logback-local.xml
+
+rest-template:
+  connect-timeout: 2000
+  connection-request-timeout: 5000
+  socket-timeout: 5000
+
+app:
+  minio:
+    endpointUrl: http://localhost:9000
+    accessKey: adminKey
+    secretKey: secretPassword123
+    bucketName: local-bucket
+    staticMediaUrl: http://localhost:9000
+    hours-to-keep-files: 24
+  export:
+    pageSize: 1000
+    header-translation:
+      customers:
+        id: { PL: "ID", EN: "ID" }
+        first_name: { PL: "Imię", EN: "First Name" }
+        last_name: { PL: "Nazwisko", EN: "Last Name" }
+        email: { PL: "Email", EN: "Email" }
+        phone: { PL: "Telefon", EN: "Phone" }
+        created_by: { PL: "Utworzone przez", EN: "Created By" }
+        creation_date: { PL: "Data utworzenia", EN: "Creation Date" }
+        modified_by: { PL: "Zmodyfikowane przez", EN: "Modified By" }
+        modification_date: { PL: "Data modyfikacji", EN: "Modification Date" }
+        tax_number: { PL: "NIP", EN: "Tax Number" }
+        company_name: { PL: "Nazwa firmy", EN: "Company Name" }
+        city: { PL: "Miasto", EN: "City" }
+        street: { PL: "Ulica", EN: "Street" }
+        street_number: { PL: "Numer domu", EN: "Street Number" }
+        zip_code: { PL: "Kod pocztowy", EN: "Zip Code" }
+      orders:
+        id: { PL: "Numer zamówienia", EN: "Order ID" }
+        currency: { PL: "Waluta", EN: "Currency" }
+        customer_email: { PL: "Email klienta", EN: "Customer Email" }
+        pick_up_point_type: { PL: "Typ punktu odbioru", EN: "Pick-up Point Type" }
+        payment_type: { PL: "Typ płatności", EN: "Payment Type" }
+        creation_date: { PL: "Data utworzenia", EN: "Creation Date" }
+        order_cost: { PL: "Koszt zamówienia", EN: "Order Cost" }
+        delivery_cost: { PL: "Koszt dostawy", EN: "Delivery Cost" }
+        order_status: { PL: "Status zamówienia", EN: "Order Status" }
+        promise_date_sent_to_client: { PL: "Obiecana data wysyłki", EN: "Promise Date Sent" }
+        delivery_date_sent_to_client: { PL: "Data dostawy do klienta", EN: "Delivery Date Sent" }
+        tracking_number: { PL: "Numer śledzenia", EN: "Tracking Number" }
+        payment_status: { PL: "Status płatności", EN: "Payment Status" }
+        dispatch_status: { PL: "Status wysyłki", EN: "Dispatch Status" }
+        phone: { PL: "Telefon", EN: "Phone" }
+        city: { PL: "Miasto", EN: "City" }
+        zip_code: { PL: "Kod pocztowy", EN: "Zip Code" }
+        street: { PL: "Ulica", EN: "Street" }
+        tax_number: { PL: "NIP", EN: "Tax Number" }
+        company_name: { PL: "Nazwa firmy", EN: "Company Name" }
+        customer_id: { PL: "ID Klienta", EN: "Customer ID" }

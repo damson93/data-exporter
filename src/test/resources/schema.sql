@@ -1,0 +1,3 @@
+CREATE SCHEMA IF NOT EXISTS data_exporter;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA data_exporter;
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA data_exporter;

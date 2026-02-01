@@ -1,0 +1,25 @@
+INSERT INTO orders (id, uuid, customer_id, currency, customer_email, pick_up_point_type, payment_type, order_cost,
+                    delivery_cost, order_status, tracking_number, payment_status, dispatch_status, city, zip_code,
+                    street, creation_date)
+VALUES (1, 'a10e8400-e29b-41d4-a716-446655440001', 1, 'PLN', 'j.kowalski@gmail.com', 'COURIER', 'TRANSFER', 250.00,
+        15.00, 'NEW', NULL, 'PENDING', 'NOT_STARTED', 'Warszawa', '00-001', 'Marszałkowska 10', NOW()),
+       (2, 'a10e8400-e29b-41d4-a716-446655440002', 2, 'PLN', 'a.nowak@firma.pl', 'PARCEL_LOCKER', 'CARD', 1200.50, 0.00,
+        'COMPLETED', 'TRK001002003', 'PAID', 'SHIPPED', 'Kraków', '31-154', 'Pawia 5', NOW()),
+       (3, 'a10e8400-e29b-41d4-a716-446655440003', 3, 'PLN', 'marta.z@interia.pl', 'COURIER', 'BLIK', 45.99, 12.00,
+        'NEW', NULL, 'PAID', 'PENDING', 'Wrocław', '50-068', 'Świdnicka 12/4', NOW()),
+       (4, 'a10e8400-e29b-41d4-a716-446655440004', 4, 'EUR', 'biuro@soft-dev.com', 'COURIER', 'TRANSFER', 500.00, 25.00,
+        'IN_PROGRESS', 'TRK004005006', 'PAID', 'PENDING', 'Gdańsk', '80-244', 'Grunwaldzka 102', NOW()),
+       (5, 'a10e8400-e29b-41d4-a716-446655440005', 5, 'PLN', 'a.wojcik@gmail.com', 'PARCEL_LOCKER', 'BLIK', 89.00, 8.99,
+        'CANCELLED', NULL, 'REFUNDED', 'NOT_STARTED', 'Poznań', '61-885', 'Półwiejska 21', NOW()),
+       (6, 'a10e8400-e29b-41d4-a716-446655440006', 6, 'PLN', 'rl9@football.pl', 'COURIER', 'CARD', 5000.00, 0.00,
+        'COMPLETED', 'TRK009999999', 'PAID', 'DELIVERED', 'Warszawa', '00-120', 'Złota 44', NOW()),
+       (7, 'a10e8400-e29b-41d4-a716-446655440007', 1, 'PLN', 'j.kowalski@gmail.com', 'PARCEL_LOCKER', 'BLIK', 320.00,
+        10.00, 'NEW', NULL, 'PAID', 'PENDING', 'Warszawa', '00-001', 'Marszałkowska 10', NOW()),
+       (8, 'a10e8400-e29b-41d4-a716-446655440008', 8, 'PLN', 'kontakt@bud-max.pl', 'COURIER', 'TRANSFER', 15400.00,
+        150.00, 'IN_PROGRESS', NULL, 'PENDING', 'NOT_STARTED', 'Łódź', '90-001', 'Piotrkowska 150', NOW()),
+       (9, 'a10e8400-e29b-41d4-a716-446655440009', 10, 'PLN', 'l.szymanski@tech.com', 'PARCEL_LOCKER', 'CARD', 210.00,
+        0.00, 'COMPLETED', 'TRK010101010', 'PAID', 'DELIVERED', 'Szczecin', '70-470', 'Wojska Polskiego 1', NOW()),
+       (10, 'a10e8400-e29b-41d4-a716-446655440010', 9, 'PLN', 'm.krol@wp.pl', 'COURIER', 'BLIK', 75.50, 15.00, 'NEW',
+        NULL, 'PAID', 'PENDING', 'Katowice', '40-014', 'Mariacka 8', NOW());
+
+SELECT setval('orders_seq', 51, true);

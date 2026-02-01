@@ -1,0 +1,9 @@
+spring:
+  zipkin:
+    enabled: false
+  liquibase:
+    drop-first: true
+    enabled: true
+
+logging:
+  config: classpath:logback-test.xml

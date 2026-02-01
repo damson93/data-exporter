@@ -1,0 +1,4 @@
+${AnsiColor.BRIGHT_GREEN}
+:: Spring Boot :: ${spring-boot.formatted-version}
+${application.title} ${application.formatted-version}
+${Ansi.DEFAULT}
