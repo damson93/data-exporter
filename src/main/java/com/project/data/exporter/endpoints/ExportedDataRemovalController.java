@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequiredArgsConstructor
-public class ExportedDataRemovalController {
+class ExportedDataRemovalController {
 
     private final RemovalProcessor removalProcessor;
 
